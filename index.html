@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>たいやん｜パチスロ設定狙い・設定判別・期待値の検証記録</title>
+<meta name="description" content="兼業スロッター「たいやん」の公式ポータル。パチスロの設定狙い予測と答え合わせ、機種別の設定判別記事、立ち回りコラムと実戦録を発信。設定予測の的中率は67.8%（判定115件・2026年12月時点）、予測は答え合わせで全件検証し結果を無料公開しています。">
+<meta name="keywords" content="パチスロ,設定狙い,設定判別,期待値,答え合わせ,東京喰種,ミリオンゴッド">
+<meta property="og:title" content="たいやん｜パチスロ設定狙い・設定判別・期待値の検証記録">
+<meta property="og:description" content="兼業スロッターの検証記録ポータル。設定予測の的中率67.8%（判定115件）、予測は答え合わせで全件検証し、結果は無料で公開しています。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0b0e14;
+    --bg-soft:#12161f;
+    --card:#161b26;
+    --card-border:#262d3d;
+    --text:#e8eaf0;
+    --text-sub:#9aa3b2;
+    --gold:#e3b341;
+    --gold-dark:#b98a1e;
+    --accent:#3b82f6;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- Header ---------- */
+  header{
+    background:radial-gradient(ellipse at 50% -20%, #2a2410 0%, var(--bg) 60%);
+    border-bottom:1px solid var(--card-border);
+    padding:56px 0 44px;
+    text-align:center;
+  }
+  .header-badge{
+    display:inline-block;
+    border:1px solid var(--gold-dark);
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:.18em;
+    padding:4px 14px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:40px;
+    font-weight:800;
+    letter-spacing:.06em;
+    line-height:1.3;
+  }
+  h1 .gold{color:var(--gold);}
+  .tagline{
+    margin-top:12px;
+    color:var(--text-sub);
+    font-size:15px;
+    letter-spacing:.04em;
+  }
+
+  /* ---------- Sections ---------- */
+  section{padding:44px 0 8px;}
+  .section-title{
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:.05em;
+    margin-bottom:20px;
+    padding-left:12px;
+    border-left:4px solid var(--gold);
+  }
+
+  /* ---------- 実績 ---------- */
+  .record-card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    text-align:center;
+  }
+  .record-label{color:var(--text-sub);font-size:14px;letter-spacing:.05em;}
+  .record-number{
+    font-size:64px;
+    font-weight:800;
+    color:var(--gold);
+    line-height:1.15;
+    margin:6px 0 2px;
+  }
+  .record-detail{color:var(--text-sub);font-size:13px;}
+  .record-note{
+    margin-top:18px;
+    padding-top:18px;
+    border-top:1px solid var(--card-border);
+    font-size:15px;
+  }
+
+  /* ---------- 導線リンク ---------- */
+  .link-buttons{display:flex;flex-direction:column;gap:12px;}
+  .link-btn{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    transition:border-color .2s, transform .2s;
+  }
+  .link-btn:hover{border-color:var(--gold-dark);transform:translateY(-1px);}
+  .link-btn .btn-main{font-weight:700;font-size:16px;}
+  .link-btn .btn-sub{display:block;font-weight:400;font-size:13px;color:var(--text-sub);margin-top:2px;}
+  .link-btn .arrow{color:var(--gold);font-size:20px;flex-shrink:0;margin-left:12px;}
+  .link-btn.primary{
+    background:linear-gradient(135deg,#8a6a14,#5e470c);
+    border-color:var(--gold-dark);
+  }
+  .link-btn.primary .btn-sub{color:#e8d9ae;}
+
+  /* ---------- おすすめ記事 ---------- */
+  .article-cards{display:flex;flex-direction:column;gap:14px;}
+  .article-card{
+    display:block;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:22px 20px;
+    transition:border-color .2s, transform .2s;
+  }
+  .article-card:hover{border-color:var(--gold-dark);transform:translateY(-1px);}
+  .article-tag{
+    display:inline-block;
+    font-size:12px;
+    color:var(--gold);
+    border:1px solid var(--gold-dark);
+    border-radius:999px;
+    padding:2px 10px;
+    margin-bottom:10px;
+    letter-spacing:.06em;
+  }
+  .article-title{font-size:17px;font-weight:700;line-height:1.55;}
+  .article-more{margin-top:10px;font-size:13px;color:var(--text-sub);}
+  .article-more span{color:var(--gold);}
+
+  /* ---------- 3本柱 ---------- */
+  .pillars{display:flex;flex-direction:column;gap:14px;}
+  .pillar{
+    background:var(--bg-soft);
+    border:1px solid var(--card-border);
+    border-radius:var(--radius);
+    padding:22px 20px;
+  }
+  .pillar-num{
+    font-size:13px;
+    color:var(--gold);
+    letter-spacing:.15em;
+    font-weight:700;
+  }
+  .pillar h3{font-size:17px;font-weight:700;margin:6px 0 6px;}
+  .pillar p{font-size:14px;color:var(--text-sub);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:52px;
+    border-top:1px solid var(--card-border);
+    padding:28px 0 40px;
+    text-align:center;
+    color:var(--text-sub);
+    font-size:13px;
+  }
+  footer .foot-name{color:var(--text);font-weight:700;font-size:14px;margin-bottom:4px;}
+
+  /* ---------- PC ---------- */
+  @media (min-width:640px){
+    h1{font-size:48px;}
+    .record-number{font-size:76px;}
+    .link-buttons{flex-direction:row;flex-wrap:wrap;}
+    .link-btn{flex:1 1 200px;}
+    .article-cards{flex-direction:row;}
+    .article-card{flex:1;}
+    .pillars{flex-direction:row;}
+    .pillar{flex:1;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="header-badge">PACHISLOT VERIFICATION</span>
+    <h1>たいやん</h1>
+    <p class="tagline">兼業スロッター｜期待値と設定狙いの検証記録</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 実績 -->
+  <section id="record">
+    <h2 class="section-title">検証実績</h2>
+    <div class="record-card">
+      <p class="record-label">設定予測の的中率（的中＋部分的）</p>
+      <p class="record-number">67.8%</p>
+      <p class="record-detail">判定115件／2026年12月時点</p>
+      <p class="record-note">予測は答え合わせで全件検証し、結果は無料で公開しています。</p>
+    </div>
+  </section>
+
+  <!-- 導線リンク -->
+  <section id="links">
+    <h2 class="section-title">リンク</h2>
+    <div class="link-buttons">
+      <a class="link-btn primary" href="https://note.com/taiyanyan" target="_blank" rel="noopener">
+        <span>
+          <span class="btn-main">note</span>
+          <span class="btn-sub">予測・答え合わせ・記事はこちら</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-btn" href="https://taiyanyan-slot.github.io/ghoul-counter/" target="_blank" rel="noopener">
+        <span>
+          <span class="btn-main">東京喰種 最速設定判別ツール</span>
+          <span class="btn-sub">無料で使える設定判別ツール</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link-btn" href="https://x.com/rengokutousi" target="_blank" rel="noopener">
+        <span>
+          <span class="btn-main">X（旧Twitter）</span>
+          <span class="btn-sub">日々の発信・記事の告知はこちら</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- おすすめ記事 -->
+  <section id="articles">
+    <h2 class="section-title">おすすめ記事</h2>
+    <div class="article-cards">
+      <a class="article-card" href="https://note.com/taiyanyan/n/n5c42daa25db8" target="_blank" rel="noopener">
+        <span class="article-tag">実戦録</span>
+        <p class="article-title">店長カスタム狙いで設定456確をツモった｜ミリオンゴッド実戦録</p>
+        <p class="article-more">noteで読む <span>→</span></p>
+      </a>
+      <a class="article-card" href="https://note.com/taiyanyan/n/n3f08c7556cbe" target="_blank" rel="noopener">
+        <span class="article-tag">実戦録</span>
+        <p class="article-title">456確のモンハンサンブレイクを8,000G回してきた</p>
+        <p class="article-more">noteで読む <span>→</span></p>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3本柱 -->
+  <section id="contents">
+    <h2 class="section-title">コンテンツの3本柱</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <p class="pillar-num">01</p>
+        <h3>設定狙い予測と答え合わせ</h3>
+        <p>イベント日の設定狙い予測を公開し、翌日には全件の答え合わせで検証。当たった予測も外れた予測も、結果を無料で公開しています。</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">02</p>
+        <h3>機種別の設定判別記事</h3>
+        <p>機種ごとの設定判別のポイントや、設定5・6の挙動をまとめた記事。無料の設定判別ツールとあわせて、現場で使える形で発信しています。</p>
+      </div>
+      <div class="pillar">
+        <p class="pillar-num">03</p>
+        <h3>立ち回りコラムと実戦録</h3>
+        <p>期待値を軸にした立ち回りの考え方を綴るコラムと、高設定を掴んだ日の実戦録。判断の過程まで含めて記録しています。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-name">たいやん</p>
+    <p>兼業スロッター｜期待値と設定狙いの検証記録</p>
+  </div>
+</footer>
+
+</body>
+</html>
