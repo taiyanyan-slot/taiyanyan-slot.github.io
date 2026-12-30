@@ -193,6 +193,16 @@
   .pillar h3{font-size:17px;font-weight:700;margin:6px 0 6px;}
   .pillar p{font-size:14px;color:var(--text-sub);}
 
+  .catch{font-size:30px;font-weight:800;line-height:1.45;margin-top:10px;}
+  .catch .gold{color:var(--gold);}
+  .record-grid{display:flex;gap:12px;margin-bottom:18px;}
+  .record-cell{flex:1;background:var(--bg-soft);border:1px solid var(--card-border);border-radius:var(--radius);padding:20px 10px;}
+  .record-cell .num{font-size:40px;font-weight:800;color:var(--gold);line-height:1.2;}
+  .record-cell .lbl{font-size:13px;color:var(--text-sub);margin-top:4px;}
+  .flow{display:flex;flex-direction:column;gap:10px;}
+  .flow-step{background:var(--bg-soft);border:1px solid var(--card-border);border-radius:var(--radius);padding:16px 20px;font-size:14px;color:var(--text-sub);}
+  .flow-step b{color:var(--text);}
+  @media (min-width:640px){.catch{font-size:38px;}.flow{flex-direction:row;}.flow-step{flex:1;}}
   /* ---------- Footer ---------- */
   footer{
     margin-top:52px;
@@ -223,7 +233,8 @@
   <div class="wrap">
     <span class="header-badge">PACHISLOT VERIFICATION</span>
     <h1>たいやん</h1>
-    <p class="tagline">兼業スロッター｜期待値と設定狙いの検証記録</p>
+    <p class="catch">パチスロ情報を、<br><span class="gold">予想で終わらせない。</span></p>
+    <p class="tagline">兼業スロッター｜設定狙いの予測と答え合わせを全件公開</p>
   </div>
 </header>
 
@@ -233,10 +244,13 @@
   <section id="record">
     <h2 class="section-title">検証実績</h2>
     <div class="record-card">
-      <p class="record-label">設定予測の的中率（的中＋部分的）</p>
-      <p class="record-number">69.7%</p>
+      <div class="record-grid">
+        <div class="record-cell"><p class="num">330件</p><p class="lbl">検証済みの予測</p></div>
+        <div class="record-cell"><p class="num">69.7%</p><p class="lbl">的中＋部分的的中</p></div>
+        <div class="record-cell"><p class="num">全件公開</p><p class="lbl">外れも含めて無料公開</p></div>
+      </div>
       <p class="record-detail">判定330件（的中98件・部分的132件・外れ100件・検証不能21件／的中＋部分的230件）／2026年12月時点</p>
-      <p class="record-note">予測は答え合わせで全件検証し、結果は無料で公開しています。</p>
+      <p class="record-note">当たった予測だけを見せません。外れた予測も含め、答え合わせで全件検証しています。</p>
       <p class="record-sub">最新の答え合わせ（無料公開）</p>
       <ul class="answer-list"><li><a href="https://note.com/taiyanyan/n/ne9fde4bbbabd" target="_blank" rel="noopener">12/29 ハイパージアス立川 裏燦撃の予測 答え合わせ<span class="rate">的中率60.0%</span></a></li>
 <li><a href="https://note.com/taiyanyan/n/n97b637b3e29d" target="_blank" rel="noopener">12/29 マルハンメガシティ東大和 毎月29日の予測 答え合わせ<span class="rate">的中率60.0%</span></a></li>
@@ -244,31 +258,44 @@
     </div>
   </section>
 
-  <!-- 導線リンク -->
+  <!-- 目的別導線 -->
   <section id="links">
-    <h2 class="section-title">リンク</h2>
+    <h2 class="section-title">目的別に読む</h2>
     <div class="link-buttons">
-      <a class="link-btn primary" href="https://note.com/taiyanyan" target="_blank" rel="noopener">
-        <span>
-          <span class="btn-main">note</span>
-          <span class="btn-sub">予測・答え合わせ・記事はこちら</span>
-        </span>
-        <span class="arrow">→</span>
+      <a class="link-btn primary" href="https://note.com/taiyanyan/m/mec1b64ca4866" target="_blank" rel="noopener">
+        <span><span class="btn-main">🎯 設定狙い</span>
+        <span class="btn-sub">最新の予測と答え合わせ</span></span><span class="arrow">→</span>
+      </a>
+      <a class="link-btn" href="https://note.com/taiyanyan/m/m16dab8a51d7c" target="_blank" rel="noopener">
+        <span><span class="btn-main">💰 ハイエナ・期待値</span>
+        <span class="btn-sub">全国向け¥100検証記事マガジン</span></span><span class="arrow">→</span>
+      </a>
+      <a class="link-btn" href="https://note.com/taiyanyan/n/nccb0891f0be8" target="_blank" rel="noopener">
+        <span><span class="btn-main">🔎 無料ツール・判別</span>
+        <span class="btn-sub">東京喰種 設定判別完全版（無料）</span></span><span class="arrow">→</span>
+      </a>
+    </div>
+    <div class="link-buttons" style="margin-top:12px;">
+      <a class="link-btn" href="https://note.com/taiyanyan" target="_blank" rel="noopener">
+        <span><span class="btn-main">note</span><span class="btn-sub">記事一覧はこちら</span></span><span class="arrow">→</span>
       </a>
       <a class="link-btn" href="https://taiyanyan-slot.github.io/ghoul-counter/" target="_blank" rel="noopener">
-        <span>
-          <span class="btn-main">東京喰種 最速設定判別ツール</span>
-          <span class="btn-sub">無料で使える設定判別ツール</span>
-        </span>
-        <span class="arrow">→</span>
+        <span><span class="btn-main">東京喰種 最速設定判別ツール</span><span class="btn-sub">無料で使える設定判別ツール</span></span><span class="arrow">→</span>
       </a>
       <a class="link-btn" href="https://x.com/rengokutousi" target="_blank" rel="noopener">
-        <span>
-          <span class="btn-main">X（旧Twitter）</span>
-          <span class="btn-sub">日々の発信・記事の告知はこちら</span>
-        </span>
-        <span class="arrow">→</span>
+        <span><span class="btn-main">X（旧Twitter）</span><span class="btn-sub">日々の発信・記事の告知はこちら</span></span><span class="arrow">→</span>
       </a>
+    </div>
+  </section>
+
+  <!-- 初めての人向け -->
+  <section id="about">
+    <h2 class="section-title">初めての人へ</h2>
+    <div class="flow">
+      <div class="flow-step"><b>1. 予測</b><br>イベント日の設定狙いを、根拠と一緒に事前に公開します。</div>
+      <div class="flow-step"><b>2. 実戦</b><br>予測をもとに立ち回ります。外れる日もあります。</div>
+      <div class="flow-step"><b>3. 答え合わせ</b><br>翌日に全件を検証し、当否を無料で公開します。</div>
+      <div class="flow-step"><b>4. 成績蓄積</b><br>検証結果を積み上げ、予測の精度を上げ続けます。</div>
     </div>
   </section>
 
