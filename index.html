@@ -195,10 +195,13 @@
 
   .catch{font-size:30px;font-weight:800;line-height:1.45;margin-top:10px;}
   .catch .gold{color:var(--gold);}
-  .record-grid{display:flex;gap:12px;margin-bottom:18px;}
-  .record-cell{flex:1;background:var(--bg-soft);border:1px solid var(--card-border);border-radius:var(--radius);padding:20px 10px;}
-  .record-cell .num{font-size:40px;font-weight:800;color:var(--gold);line-height:1.2;}
-  .record-cell .lbl{font-size:13px;color:var(--text-sub);margin-top:4px;}
+  .record-hero{margin-bottom:18px;}
+  .record-hero .num{font-size:76px;font-weight:800;color:var(--gold);line-height:1.1;}
+  .record-hero .lbl{font-size:15px;color:var(--text-sub);margin-top:4px;}
+  .record-grid{display:flex;gap:10px;margin-bottom:18px;}
+  .record-cell{flex:1;min-width:0;background:var(--bg-soft);border:1px solid var(--card-border);border-radius:var(--radius);padding:16px 6px;}
+  .record-cell .num{font-size:26px;font-weight:800;color:var(--gold);line-height:1.2;white-space:nowrap;}
+  .record-cell .lbl{font-size:12px;color:var(--text-sub);margin-top:4px;}
   .flow{display:flex;flex-direction:column;gap:10px;}
   .flow-step{background:var(--bg-soft);border:1px solid var(--card-border);border-radius:var(--radius);padding:16px 20px;font-size:14px;color:var(--text-sub);}
   .flow-step b{color:var(--text);}
@@ -233,7 +236,7 @@
   <div class="wrap">
     <span class="header-badge">PACHISLOT VERIFICATION</span>
     <h1>たいやん</h1>
-    <p class="catch">パチスロ情報を、<br><span class="gold">予想で終わらせない。</span></p>
+    <p class="catch">パチスロ情報を<br><span class="gold">予想で終わらせない。</span></p>
     <p class="tagline">兼業スロッター｜設定狙いの予測と答え合わせを全件公開</p>
   </div>
 </header>
@@ -244,9 +247,9 @@
   <section id="record">
     <h2 class="section-title">検証実績</h2>
     <div class="record-card">
+      <div class="record-hero"><p class="num">69.7%</p><p class="lbl">設定予測の的中率（的中＋部分的）</p></div>
       <div class="record-grid">
         <div class="record-cell"><p class="num">330件</p><p class="lbl">検証済みの予測</p></div>
-        <div class="record-cell"><p class="num">69.7%</p><p class="lbl">的中＋部分的的中</p></div>
         <div class="record-cell"><p class="num">98件</p><p class="lbl">完全的中</p></div>
         <div class="record-cell"><p class="num">100件</p><p class="lbl">外れも公開</p></div>
       </div>
